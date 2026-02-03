@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Deletion button</title>
+    <style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a1a2e;
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        :root {
+            /* Amazing Hue Palette */
+            --hue-start: #8a2be2; /* BlueViolet */
+            --hue-end: #00ced1; /* DarkTurquoise */
+        }
+
+        .minimal-delete {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        /* The Hue Glow Effect */
+        .minimal-delete:hover {
+            border-color: var(--hue-start);
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.3);
+            background: linear-gradient(135deg, var(--hue-start), var(--hue-end));
+        }
+
+        .trash-svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        /* Minimalist Animation */
+        .minimal-delete:hover .lid {
+            transform: translateY(-2px) rotate(-5deg);
+            transform-origin: left;
+        }
+
+        /* Shredding State */
+        .shredding .text-content {
+            transform: translateY(20px);
+            opacity: 0;
+            filter: blur(4px); /* Adds to the cinematic feel */
+            transition: all 0.4s ease;
+        }
+
+        .shredding {
+            width: 50px; /* Collapses the button into a circle */
+            padding: 10px;
+            border-radius: 50%;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+    <button class="minimal-delete" onclick="animateDelete(this)">
+        <div class="icon-wrapper">
+            <svg class="trash-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path class="lid" d="M3 6h18M9 6v-1a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1" />
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4" />
+            </svg>
+        </div>
+        <span class="text-content">Remove Record</span>
+    </button>
+
+    <script>
+        const animateDelete = (button) => {
+            // 1. Prevent multiple clicks during animation
+            if (button.classList.contains('shredding')) return;
+            
+            // 2. Add the 'shredding' class to trigger the CSS transitions
+            button.classList.add('shredding');
+            
+            // 3. Change the text to a 'loading' or 'success' state mid-way
+            const textSpan = button.querySelector('.text-content');
+            
+            // Wait for the text to slide down, then update the state
+            setTimeout(() => {
+                // This adds a cinematic "pulse" to the hue colors
+                button.style.filter = "hue-rotate(90deg) brightness(1.2)";
+                
+                // 4. Optional: Remove the element from the DOM after it 'shreds'
+                setTimeout(() => {
+                    button.style.transform = "scale(0) rotate(10deg)";
+                    button.style.opacity = "0";
+                    
+                    // Log it for your 100 Days of Code progress!
+                    console.log("Item deleted with cinematic flair ✨");
+                }, 600);
+                
+            }, 400); 
+        };
+    </script>
+</body>
+</html>

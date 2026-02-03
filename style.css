@@ -1,0 +1,67 @@
+<style>
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #1a1a2e;
+            margin: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        :root {
+            /* Amazing Hue Palette */
+            --hue-start: #8a2be2; /* BlueViolet */
+            --hue-end: #00ced1; /* DarkTurquoise */
+        }
+
+        .minimal-delete {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        /* The Hue Glow Effect */
+        .minimal-delete:hover {
+            border-color: var(--hue-start);
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.3);
+            background: linear-gradient(135deg, var(--hue-start), var(--hue-end));
+        }
+
+        .trash-svg {
+            width: 18px;
+            height: 18px;
+            transition: transform 0.3s ease;
+        }
+
+        /* Minimalist Animation */
+        .minimal-delete:hover .lid {
+            transform: translateY(-2px) rotate(-5deg);
+            transform-origin: left;
+        }
+
+        /* Shredding State */
+        .shredding .text-content {
+            transform: translateY(20px);
+            opacity: 0;
+            filter: blur(4px); /* Adds to the cinematic feel */
+            transition: all 0.4s ease;
+        }
+
+        .shredding {
+            width: 50px; /* Collapses the button into a circle */
+            padding: 10px;
+            border-radius: 50%;
+            justify-content: center;
+        }
+    </style>
